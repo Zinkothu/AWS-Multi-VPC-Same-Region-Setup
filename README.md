@@ -9,8 +9,7 @@ Statement Service
 Each service runs on its own EC2 instance and communicates through private networking across VPCs.
 
 Architecture
-text
-Copy
+
 ┌─────────────────────────────┐
 │ Customer Profile VPC        │
 │ CIDR: 10.0.0.0/16           │
@@ -37,8 +36,7 @@ Copy
 │ Statement Service          │
 └─────────────────────────────┘
 Service Flow
-text
-Copy
+
 Customer Profile Service
             │
             ▼
@@ -48,13 +46,15 @@ Customer Profile Service
      Statement Service
 Request chain:
 
-text
-Copy
+
 Customer Profile
     ↓
 Account
     ↓
 Statement
+
+
+
 AWS Resources Created
 Networking
 Customer Profile VPC
@@ -88,8 +88,7 @@ Copy
 Account ↔ Statement
 Allows communication between:
 
-text
-Copy
+
 172.16.0.0/16
 192.168.0.0/16
 DNS resolution across VPCs is enabled.
@@ -141,14 +140,12 @@ The application is automatically installed during EC2 provisioning using cloud-i
 Customer Profile Service
 Forwards requests to:
 
-text
-Copy
+
 Account Service
 Account Service
 Forwards requests to:
 
-text
-Copy
+
 Statement Service
 Statement Service
 Final backend service.
@@ -161,92 +158,89 @@ Creates AWS Key Pair
 Saves private key locally
 Generated file:
 
-text
-Copy
+
 fake-service-app.pem
 Connect:
 
-bash
-Copy
+
 ssh -i fake-service-app.pem ubuntu@<customer-public-ip>
 Requirements
 Terraform
-text
-Copy
+
+
 Terraform >= 1.14
 Provider
-text
-Copy
+
+
 AWS Provider >= 6.37.0
 AWS CLI
 Configured profile:
 
-text
-Copy
+
+
 master-programmatic-admin
 Region:
 
-text
-Copy
+
 ap-southeast-1
 Deployment
 Initialize Terraform
-bash
-Copy
+
+
 terraform init
 Validate Configuration
-bash
-Copy
+
+
 terraform validate
 Review Plan
-bash
-Copy
+
+
 terraform plan
 Deploy Infrastructure
-bash
-Copy
+
+
 terraform apply
 Testing
 Test Customer Profile Service
-bash
-Copy
+
+
 curl http://<customer-public-ip>:8080
 Test Account Service
 From Customer Instance:
 
-bash
-Copy
+
+
 curl http://<account-private-ip>:8080
 Test Statement Service
 From Account Instance:
 
-bash
-Copy
+
+
 curl http://<statement-private-ip>:8080
 Service Management
 Customer Profile
-bash
-Copy
+
+
 sudo systemctl status customer-profile-api.service
 
 sudo systemctl restart customer-profile-api.service
 Account
-bash
-Copy
+
+
 sudo systemctl status account-service.service
 
 sudo systemctl restart account-service.service
 Statement
-bash
-Copy
+
+
 sudo systemctl status statement-service.service
 
 sudo systemctl restart statement-service.service
 Rebuild Instances
 Force recreation:
 
-bash
-Copy
+
+
 terraform taint aws_instance.customer-profile_app
 
 terraform taint aws_instance.account_app
@@ -255,8 +249,8 @@ terraform taint aws_instance.statement_app
 
 terraform apply
 File Structure
-text
-Copy
+
+
 .
 ├── versions.tf
 ├── variables.tf
@@ -274,14 +268,11 @@ Copy
 Cleanup
 Destroy all resources:
 
-bash
-Copy
 terraform destroy
 Important Security Notes
 Never commit:
 
-text
-Copy
+
 fake-service-app.pem
 terraform.tfstate
 terraform.tfstate.backup
@@ -290,7 +281,8 @@ terraform.tfstate.backup
 Recommended .gitignore:
 
 gitignore
-Copy
+
+
 .terraform/
 *.tfstate
 *.tfstate.*
@@ -307,6 +299,7 @@ Copy
 
 *.log
 .DS_Store
+
 Author
 Terraform AWS Multi-VPC Banking Demo showcasing:
 
